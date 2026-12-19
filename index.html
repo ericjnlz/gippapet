@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GippaPet Bear Messenger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial;
+      background: #171717;
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+    input, button {
+      padding: 14px;
+      margin: 8px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+    }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>GippaPet Bear</h1>
+  <p>Send a message to your bear</p>
+
+  <input id="message" placeholder="Type a message..." />
+  <br>
+  <button onclick="sendMessage()">Send Message</button>
+
+  <script>
+    const NTFY_TOPIC = "gippabear-313131";
+
+    async function sendMessage() {
+      const message = document.getElementById("message").value.trim();
+      if (!message) return;
+
+      try {
+        const response = await fetch(
+          `https://ntfy.sh/${NTFY_TOPIC}`,
+          { method: "POST", body: message }
+        );
+
+        if (!response.ok) throw new Error("Failed");
+        alert("Message sent!");
+        document.getElementById("message").value = "";
+      } catch (error) {
+        alert("Could not send message.");
+      }
+    }
+  </script>
+</body>
+</html>
